@@ -56,3 +56,15 @@ footer{background:var(--ink);color:#fff;padding:2rem 4vw;display:flex;gap:1.5rem
 #cmsg,#fmsg{min-height:1.4em;font-size:.9rem;margin-top:.5rem}
 .form{display:grid;gap:1rem;max-width:560px}.form label{display:grid;gap:.3rem;font-weight:700}
 .form input,.form textarea{padding:.7rem;border:1px solid #bbb;border-radius:6px;font:inherit}
+
+#menuBtn{display:none;background:none;border:0;cursor:pointer;padding:.5rem;flex-direction:column;gap:5px}
+#menuBtn span{display:block;width:26px;height:3px;background:#fff;border-radius:2px;transition:transform .3s,opacity .3s}
+header.menu-open #menuBtn span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+header.menu-open #menuBtn span:nth-child(2){opacity:0}
+header.menu-open #menuBtn span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+@media(max-width:900px){
+ #menuBtn{display:flex}
+ nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--ink);padding:.5rem 4vw 1rem;border-top:1px solid rgba(255,255,255,.15)}
+ header.menu-open nav{display:flex}
+ nav a{padding:.9rem 0;font-size:1.1rem;border-bottom:1px solid rgba(255,255,255,.1)}
+}

@@ -13,11 +13,12 @@ function draw(){
 }
 function chrome(){
  const p=location.pathname.replace(/\/$/,'');
- document.body.insertAdjacentHTML('afterbegin',`<header><a class="logo" href="/"><img src="/images/logo-white.png" alt="LINK – home"></a><nav>${NAV.map(([h,t])=>`<a href="${h}"${h===p?' class="on"':''}>${t}</a>`).join('')}</nav>
- <button id="cartBtn" aria-label="Open cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h3l2.7 12.4a2 2 0 002 1.6h8.1a2 2 0 002-1.5L21 7H6"/><circle cx="10" cy="21" r="1.4"/><circle cx="18" cy="21" r="1.4"/></svg><span id="cartCount">0</span></button></header>
+ document.body.insertAdjacentHTML('afterbegin',`<header><a class="logo" href="/"><img src="/images/logo-white.png" alt="LINK – home"></a><nav id="nav">${NAV.map(([h,t])=>`<a href="${h}"${h===p?' class="on"':''}>${t}</a>`).join('')}</nav>
+ <button id="cartBtn" aria-label="Open cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h3l2.7 12.4a2 2 0 002 1.6h8.1a2 2 0 002-1.5L21 7H6"/><circle cx="10" cy="21" r="1.4"/><circle cx="18" cy="21" r="1.4"/></svg><span id="cartCount">0</span></button><button id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button></header>
  <aside id="drawer"><div style="display:flex;justify-content:space-between"><h2>Your cart</h2><button id="cx" class="btn sm alt" style="color:var(--ink)">Close</button></div>
  <div class="items" id="items"></div><p class="price">Total <span id="total"></span></p><input id="cn" placeholder="Your name" autocomplete="name"><input id="ce" type="email" placeholder="Your email" autocomplete="email"><button id="checkout" class="btn">Pay with Paystack</button><p id="cmsg" role="status"></p></aside>`);
  document.body.insertAdjacentHTML('beforeend',`<footer><span>© GetLinked</span><a href="/terms">Terms and conditions</a><a href="/">getlinked.co.za</a></footer>`);
+ $('#menuBtn').onclick=()=>{const h=$('header'),o=h.classList.toggle('menu-open');$('#menuBtn').setAttribute('aria-expanded',o)};
  $('#cartBtn').onclick=()=>$('#drawer').classList.toggle('open');$('#cx').onclick=()=>$('#drawer').classList.remove('open');
  $('#checkout').onclick=async()=>{const m=$('#cmsg'),b=$('#checkout');if(!cart.length){m.textContent='Your cart is empty.';return}
   const name=$('#cn').value.trim(),email=$('#ce').value.trim();if(!name||!/^\S+@\S+\.\S+$/.test(email)){m.textContent='Enter your name and a valid email.';return}
